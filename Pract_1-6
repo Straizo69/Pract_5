@@ -1,0 +1,116 @@
+
+import numpy as np
+from scipy import stats
+
+
+# ЗАВДАННЯ 2
+
+# Дані ПТСР для ліквідаторів (X)
+x1 = np.array([3, 3, 3, 4, 4, 4, 3, 2, 3, 1,
+               2, 1, 3, 4, 2, 3, 1, 2, 2, 2,
+               4, 5, 6, 7, 8, 9, 10, 4, 3, 2,
+               5, 3, 3, 1, 0])
+
+mu0 = 35
+
+t_stat, p_val = stats.ttest_1samp(x1, mu0)
+
+print("Завдання 2")
+print("t =", t_stat, " p =", p_val)
+print("----------------------------------------")
+
+
+# ЗАВДАННЯ 3
+
+# a)
+x_bar = 14
+n = 25
+sigma = 5
+gamma = 0.95
+z = stats.norm.ppf((1 + gamma)/2)
+
+ci_a = (x_bar - z * sigma/np.sqrt(n),
+        x_bar + z * sigma/np.sqrt(n))
+
+print("Завдання 3a:", ci_a)
+
+# b)
+x_bar = 2000
+n = 1600
+sigma = 40
+gamma = 0.95
+z = stats.norm.ppf((1 + gamma)/2)
+
+ci_b = (x_bar - z * sigma/np.sqrt(n),
+        x_bar + z * sigma/np.sqrt(n))
+
+print("Завдання 3b:", ci_b)
+print("----------------------------------------")
+
+# ЗАВДАННЯ 4
+
+intervals = np.array([165.5,170.5, 170.5,175.5, 175.5,180.5, 180.5,185.5])
+midpoints = (intervals.reshape(-1,2).mean(axis=1))   
+n = np.array([4, 6, 8, 2])                           
+
+x_bar = np.sum(midpoints * n) / np.sum(n)
+sigma = 2
+gamma = 0.95
+z = stats.norm.ppf((1 + gamma)/2)
+N = np.sum(n)
+
+ci_x = (x_bar - z * sigma/np.sqrt(N),
+        x_bar + z * sigma/np.sqrt(N))
+
+print("Завдання 4: середнє =", x_bar, " CI =", ci_x)
+print("----------------------------------------")
+
+# ЗАВДАННЯ 5 
+
+x = np.array([4.2, 6.2, 8.2, 10.2, 12.2])
+n = np.array([6, 8, 12, 8, 2])
+
+sample = np.repeat(x, n)
+
+mu0 = 10           
+sigma = 4         
+alpha = 0.01       
+
+x_bar = np.mean(sample)
+N = len(sample)
+SE = sigma / np.sqrt(N)
+
+# Z-статистика
+Z = (x_bar - mu0) / SE
+
+p_value = 1 - stats.norm.cdf(Z)
+
+z_crit = stats.norm.ppf(1 - alpha)
+
+print("Вибіркове середнє =", x_bar)
+print("Z =", Z)
+print("Критичне значення z =", z_crit)
+print("p-value =", p_value)
+
+if Z > z_crit:
+    print("H0 відхиляється → μ > 10")
+else:
+    print("Немає підстав відхиляти H0")
+
+# ЗАВДАННЯ 6
+
+
+x = np.array([10.1, 10.3, 10.6, 11.2, 11.5, 11.8, 12.0])
+n = np.array([1, 3, 5, 7, 10, 8, 2])
+sample = np.repeat(x, n)
+
+alpha = 0.05
+sigma0_sq = 0.18  
+
+n_total = len(sample)
+s2 = np.var(sample, ddof=1)
+
+chi2 = (n_total - 1) * s2 / sigma0_sq
+p_value = 1 - stats.chi2.cdf(chi2, df=n_total - 1)
+
+print("Завдання 6: χ² =", chi2, " p =", p_value)
